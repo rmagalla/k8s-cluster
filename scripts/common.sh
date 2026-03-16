@@ -1,5 +1,6 @@
 #! /bin/bash
-
+set -x
+set -euo pipefail
 # DNS Setting
 if [ ! -d /etc/systemd/resolved.conf.d ]; then
 	sudo mkdir /etc/systemd/resolved.conf.d/
@@ -117,8 +118,9 @@ echo 'Defaults:vagrant !requiretty' | sudo tee -a /etc/sudoers
 local_ip="$(ip --json a s | jq -r '.[] | if .ifname == "eth1" then .addr_info[] | if .family == "inet" then .local else empty end else empty end')"
 cat > /etc/default/kubelet << EOF
 KUBELET_EXTRA_ARGS=--node-ip=$local_ip
-${ENVIRONMENT}
 EOF
+#${ENVIRONMENT}
+#EOF
 
 # <<com
 # # enable ssh password authentication

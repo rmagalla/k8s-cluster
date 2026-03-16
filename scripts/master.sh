@@ -1,5 +1,6 @@
 #! /bin/bash
-
+set -x
+set -euo pipefail
 NODENAME=$(hostname -s)
 
 # pull kubeadm images

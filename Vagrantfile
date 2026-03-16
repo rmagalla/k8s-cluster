@@ -18,6 +18,7 @@ K8S_VERSION=settings['k8s_version']
 
 # cr_settings = config_file['configs'][config_file['configs']['use_runtime']]
 RUNTIME=settings['use_runtime']
+RUNTIME_VERSION=settings['k8s_version']
 
 # puts "{\n VM_BOX=#{VM_BOX},\n NUM_WORKER_NODES=#{NUM_WORKER_NODES},\n IP_NW=#{IP_NW},\n IP_START=#{IP_START},\n CONTROL_IP=#{CONTROL_IP},\n POD_CIDR=#{POD_CIDR},\n FORWARD_PORT=#{FORWARD_PORT}, \n RUNTIME=#{RUNTIME}\n}"
 puts "--- Loaded Config.yaml Variables ---"
@@ -51,6 +52,7 @@ Vagrant.configure("2") do |config|
       master.vm.provision "shell", env: {
         "K8S_VERSION" => K8S_VERSION,
         "RUNTIME" => RUNTIME,
+        "RUNTIME_VERSION" => RUNTIME_VERSION,
         "DNS_SERVERS" => DNS_SERVERS
       },path: "scripts/common.sh"
 
@@ -76,6 +78,7 @@ Vagrant.configure("2") do |config|
         node.vm.provision "shell", env: {
           "K8S_VERSION" => K8S_VERSION,
           "RUNTIME" => RUNTIME,
+          "RUNTIME_VERSION" => RUNTIME_VERSION,
           "DNS_SERVERS" => DNS_SERVERS
         },path: "scripts/common.sh"
 
